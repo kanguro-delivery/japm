@@ -9,7 +9,9 @@ import {
   Length,
   IsLowercase,
   Matches,
+  MaxLength,
 } from 'class-validator';
+import { MAX_PROMPT_TEXT_LENGTH } from '../../common/constants/text-limits';
 import { Type } from 'class-transformer';
 
 // DTO auxiliar para traducciones iniciales (si se decide incluir)
@@ -22,6 +24,7 @@ class InitialTranslationDto {
   @ApiProperty({ description: 'Valor traducido del asset' })
   @IsString()
   @IsNotEmpty()
+  @MaxLength(MAX_PROMPT_TEXT_LENGTH)
   value: string;
 }
 
@@ -57,6 +60,7 @@ export class CreatePromptAssetDto {
   })
   @IsString()
   @IsNotEmpty()
+  @MaxLength(MAX_PROMPT_TEXT_LENGTH)
   initialValue: string;
 
   @ApiPropertyOptional({
