@@ -6,7 +6,9 @@ import {
   ValidateNested,
   IsDefined,
   Length,
+  MaxLength,
 } from 'class-validator';
+import { MAX_PROMPT_TEXT_LENGTH } from '../../common/constants/text-limits';
 import { Type } from 'class-transformer';
 
 // DTO anidado para traducciones iniciales
@@ -22,6 +24,7 @@ class InitialAssetTranslationDto {
   @ApiProperty({ description: 'Valor traducido del asset para esta versión.' })
   @IsString()
   @IsDefined()
+  @MaxLength(MAX_PROMPT_TEXT_LENGTH)
   value: string;
 }
 
@@ -31,6 +34,7 @@ export class CreateAssetVersionDto {
   })
   @IsString()
   @IsDefined()
+  @MaxLength(MAX_PROMPT_TEXT_LENGTH)
   value: string;
 
   @ApiProperty({

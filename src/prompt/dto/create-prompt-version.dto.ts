@@ -7,7 +7,9 @@ import {
   IsDefined,
   Length,
   Matches,
+  MaxLength,
 } from 'class-validator';
+import { MAX_PROMPT_TEXT_LENGTH } from '../../common/constants/text-limits';
 import { Type } from 'class-transformer';
 
 // Nested DTO for initial translations (same as in CreatePromptDto)
@@ -25,6 +27,7 @@ class InitialTranslationDto {
   @ApiProperty({ description: 'Translated prompt text for this version.' })
   @IsString()
   @IsDefined()
+  @MaxLength(MAX_PROMPT_TEXT_LENGTH)
   promptText: string;
 }
 
@@ -33,6 +36,7 @@ export class CreatePromptVersionDto {
     description: 'El valor/texto del prompt para esta nueva versión',
   })
   @IsString()
+  @MaxLength(MAX_PROMPT_TEXT_LENGTH)
   promptText: string;
 
   @ApiProperty({

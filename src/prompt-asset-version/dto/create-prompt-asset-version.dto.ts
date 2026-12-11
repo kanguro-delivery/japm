@@ -1,5 +1,6 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsString, IsOptional, IsNotEmpty, Length, IsArray, ValidateNested } from 'class-validator';
+import { IsString, IsOptional, IsNotEmpty, Length, IsArray, ValidateNested, MaxLength } from 'class-validator';
+import { MAX_PROMPT_TEXT_LENGTH } from '../../common/constants/text-limits';
 import { Type } from 'class-transformer';
 
 class AssetTranslationDto {
@@ -16,6 +17,7 @@ class AssetTranslationDto {
   })
   @IsString()
   @IsNotEmpty()
+  @MaxLength(MAX_PROMPT_TEXT_LENGTH)
   value: string;
 }
 
@@ -26,6 +28,7 @@ export class CreatePromptAssetVersionDto {
   @ApiProperty({ description: 'El valor del asset para esta nueva versión' })
   @IsString()
   // Considerar @IsNotEmpty() si el valor no puede ser una cadena vacía.
+  @MaxLength(MAX_PROMPT_TEXT_LENGTH)
   value: string;
 
   @ApiPropertyOptional({

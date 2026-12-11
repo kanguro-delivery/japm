@@ -7,7 +7,9 @@ import {
   IsOptional,
   IsObject,
   IsEnum,
+  MaxLength,
 } from 'class-validator';
+import { MAX_PROMPT_TEXT_LENGTH } from '../../common/constants/text-limits';
 import { Type } from 'class-transformer';
 import { PromptType } from '@prisma/client';
 
@@ -62,6 +64,7 @@ export class PromptVersionTranslationDto {
   })
   @IsNotEmpty()
   @IsString()
+  @MaxLength(MAX_PROMPT_TEXT_LENGTH)
   promptText: string;
 }
 
@@ -74,6 +77,7 @@ export class PromptVersionStructureDto {
   })
   @IsNotEmpty()
   @IsString()
+  @MaxLength(MAX_PROMPT_TEXT_LENGTH)
   promptText: string;
 
   @ApiProperty({
@@ -126,6 +130,7 @@ export class PromptAssetStructureDto {
   })
   @IsNotEmpty()
   @IsString()
+  @MaxLength(MAX_PROMPT_TEXT_LENGTH)
   value: string;
 
   @ApiProperty({
