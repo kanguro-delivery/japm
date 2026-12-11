@@ -1,5 +1,12 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsString, IsNotEmpty, Matches, Length } from 'class-validator';
+import {
+  IsString,
+  IsNotEmpty,
+  Matches,
+  Length,
+  MaxLength,
+} from 'class-validator';
+import { MAX_PROMPT_TEXT_LENGTH } from '../../common/constants/text-limits';
 
 export class CreateAssetTranslationDto {
   @ApiProperty({
@@ -18,5 +25,6 @@ export class CreateAssetTranslationDto {
   @ApiProperty({ description: 'Valor del asset traducido a este idioma' })
   @IsString()
   @IsNotEmpty()
+  @MaxLength(MAX_PROMPT_TEXT_LENGTH)
   value: string;
 }

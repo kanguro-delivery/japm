@@ -1,4 +1,5 @@
 import { NestFactory, HttpAdapterHost } from '@nestjs/core';
+import { NestExpressApplication } from '@nestjs/platform-express';
 import { AppModule } from './app.module';
 import { SwaggerModule, DocumentBuilder } from '@nestjs/swagger';
 import * as fs from 'fs';
@@ -6,10 +7,14 @@ import { PrismaClientExceptionFilter } from './common/filters/prisma-exception.f
 import { TenantIdInterceptor } from './common/interceptors/tenant-id.interceptor';
 import { Logger, ValidationPipe } from '@nestjs/common';
 import { ActivityLogInterceptor } from './interceptors/activity-log.interceptor';
+import { JSON_BODY_LIMIT } from './common/constants/text-limits';
 // import { HttpExceptionFilter } from './common/filters/http-exception.filter'; // Optional: A generic HTTP exception filter
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
+  const app = await NestFactory.create<NestExpressApplication>(AppModule);
+
+  // Long prompts exceed Express's default 100 KB JSON body limit
+  app.useBodyParser('json', { limit: JSON_BODY_LIMIT });
 
   // Configurar el prefijo global antes de cualquier otra configuración
   app.setGlobalPrefix('api', {

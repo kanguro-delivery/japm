@@ -1,5 +1,6 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsString, IsNotEmpty, Length } from 'class-validator';
+import { IsString, IsNotEmpty, Length, MaxLength } from 'class-validator';
+import { MAX_PROMPT_TEXT_LENGTH } from '../../common/constants/text-limits';
 
 export class CreateOrUpdatePromptTranslationDto {
   @ApiProperty({
@@ -17,6 +18,7 @@ export class CreateOrUpdatePromptTranslationDto {
   })
   @IsString()
   @IsNotEmpty()
+  @MaxLength(MAX_PROMPT_TEXT_LENGTH)
   promptText: string;
 
   // versionId is obtained from the route parameter, not from the body
