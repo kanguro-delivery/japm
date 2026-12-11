@@ -9,7 +9,9 @@ import {
   ArrayUnique,
   Length,
   IsEnum,
+  MaxLength,
 } from 'class-validator';
+import { MAX_PROMPT_TEXT_LENGTH } from '../../common/constants/text-limits';
 import { Type, Transform } from 'class-transformer';
 import { PromptType } from '@prisma/client';
 
@@ -24,6 +26,7 @@ class InitialTranslationDto {
   @ApiProperty({ description: 'Translated prompt text' })
   @IsString()
   @IsNotEmpty()
+  @MaxLength(MAX_PROMPT_TEXT_LENGTH)
   promptText: string;
 }
 
@@ -122,6 +125,7 @@ export class CreatePromptDto {
   })
   @IsString()
   @IsNotEmpty()
+  @MaxLength(MAX_PROMPT_TEXT_LENGTH)
   promptText: string;
 
   @ApiProperty({

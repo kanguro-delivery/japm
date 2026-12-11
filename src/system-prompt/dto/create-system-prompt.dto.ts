@@ -1,5 +1,6 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { IsNotEmpty, IsOptional, IsString, MaxLength } from 'class-validator';
+import { MAX_PROMPT_TEXT_LENGTH } from '../../common/constants/text-limits';
 
 export class CreateSystemPromptDto {
   @ApiProperty({
@@ -26,6 +27,7 @@ export class CreateSystemPromptDto {
   })
   @IsString()
   @IsNotEmpty()
+  @MaxLength(MAX_PROMPT_TEXT_LENGTH)
   promptText: string;
 
   @ApiPropertyOptional({
